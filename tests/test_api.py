@@ -2,6 +2,7 @@
 import io
 
 import pytest
+
 from config import Settings
 from src import pipeline
 from src.app import create_app
