@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed the two ruff import-sorting errors (`src/app.py`, `tests/test_api.py`)
+  that turned CI red; `ruff check src tests` is clean again. No behavior change.
+- Added a CI job that builds `Dockerfile.cpu` on every push, so the CPU image
+  is verified by CI instead of only by hand.
+
 ## 2026-11-01
 
 - Added a CI workflow: Ubuntu, Python 3.11, ffmpeg, `pytest tests/ -q`. Its first runs completed successfully.
