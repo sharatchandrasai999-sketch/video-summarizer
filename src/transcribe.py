@@ -3,6 +3,7 @@
 The model loads once and is reused for every job. On a GPU box set
 WHISPER_DEVICE=cuda and WHISPER_COMPUTE=float16 for a big speedup.
 """
+
 import os
 
 from faster_whisper import WhisperModel
@@ -40,8 +41,9 @@ def get_model(model_name: str, device: str, compute_type: str) -> WhisperModel:
     return _model
 
 
-def transcribe_audio(audio_path: str, model_name: str = "small",
-                     device: str = "cpu", compute_type: str = "int8"):
+def transcribe_audio(
+    audio_path: str, model_name: str = "small", device: str = "cpu", compute_type: str = "int8"
+):
     """Return a list of {"start": seconds, "end": seconds, "text": str}."""
     model = get_model(model_name, device, compute_type)
     segments, _info = model.transcribe(audio_path, beam_size=5)
