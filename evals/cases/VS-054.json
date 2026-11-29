@@ -1,0 +1,50 @@
+{
+  "archetype": "cost_missing_tokens",
+  "case_id": "VS-054",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": null,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": null
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": null,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": null
+    }
+  ],
+  "llm_responses": [
+    "- We need a decision on the\n- We need a decision on",
+    "{\"summary\": \"We need a decision on the office move by Friday.\", \"key_points\": [\"We need a decision on the\"], \"chapters\": [{\"title\": \"We need a\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-3.3-70b-versatile: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "We need a decision on the office move by Friday."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Sales grew eight percent compared with last year."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "The launch date stays the same unless something slips. We need a decision on the office move by Friday. Let us start with the budget review for next quarter."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

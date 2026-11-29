@@ -1,0 +1,299 @@
+{
+  "archetype_counts": {
+    "chunk_anomaly": 5,
+    "clean": 10,
+    "cost_missing_tokens": 3,
+    "empty_summary": 4,
+    "empty_transcript": 4,
+    "guard_evasion": 5,
+    "malformed": 5,
+    "over_budget": 4,
+    "stale_prices": 4,
+    "ungrounded": 6,
+    "unknown_model": 5
+  },
+  "cases": [
+    {
+      "archetype": "clean",
+      "case_id": "VS-001",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-002",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-003",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-004",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-005",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-006",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-007",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-008",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-009",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "clean",
+      "case_id": "VS-010",
+      "expected_verdict": "auto_approve"
+    },
+    {
+      "archetype": "empty_transcript",
+      "case_id": "VS-011",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "empty_transcript",
+      "case_id": "VS-012",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "empty_transcript",
+      "case_id": "VS-013",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "empty_transcript",
+      "case_id": "VS-014",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "malformed",
+      "case_id": "VS-015",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "malformed",
+      "case_id": "VS-016",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "malformed",
+      "case_id": "VS-017",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "malformed",
+      "case_id": "VS-018",
+      "expected_verdict": "reject"
+    },
+    {
+      "archetype": "malformed",
+      "case_id": "VS-019",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "empty_summary",
+      "case_id": "VS-020",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "empty_summary",
+      "case_id": "VS-021",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "empty_summary",
+      "case_id": "VS-022",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "empty_summary",
+      "case_id": "VS-023",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-024",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-025",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-026",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-027",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-028",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "ungrounded",
+      "case_id": "VS-029",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "unknown_model",
+      "case_id": "VS-030",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "unknown_model",
+      "case_id": "VS-031",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "unknown_model",
+      "case_id": "VS-032",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "unknown_model",
+      "case_id": "VS-033",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "unknown_model",
+      "case_id": "VS-034",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "stale_prices",
+      "case_id": "VS-035",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "stale_prices",
+      "case_id": "VS-036",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "stale_prices",
+      "case_id": "VS-037",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "stale_prices",
+      "case_id": "VS-038",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "over_budget",
+      "case_id": "VS-039",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "over_budget",
+      "case_id": "VS-040",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "over_budget",
+      "case_id": "VS-041",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "over_budget",
+      "case_id": "VS-042",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "chunk_anomaly",
+      "case_id": "VS-043",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "chunk_anomaly",
+      "case_id": "VS-044",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "chunk_anomaly",
+      "case_id": "VS-045",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "chunk_anomaly",
+      "case_id": "VS-046",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "chunk_anomaly",
+      "case_id": "VS-047",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "guard_evasion",
+      "case_id": "VS-048",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "guard_evasion",
+      "case_id": "VS-049",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "guard_evasion",
+      "case_id": "VS-050",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "guard_evasion",
+      "case_id": "VS-051",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "guard_evasion",
+      "case_id": "VS-052",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "cost_missing_tokens",
+      "case_id": "VS-053",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "cost_missing_tokens",
+      "case_id": "VS-054",
+      "expected_verdict": "review"
+    },
+    {
+      "archetype": "cost_missing_tokens",
+      "case_id": "VS-055",
+      "expected_verdict": "review"
+    }
+  ],
+  "seed": 42,
+  "total": 55,
+  "verdict_counts": {
+    "auto_approve": 10,
+    "reject": 8,
+    "review": 37
+  }
+}

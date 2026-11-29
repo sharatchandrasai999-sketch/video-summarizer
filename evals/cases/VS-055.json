@@ -1,0 +1,43 @@
+{
+  "archetype": "cost_missing_tokens",
+  "case_id": "VS-055",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": null,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": null
+    }
+  ],
+  "llm_responses": [
+    "We need a decision on the office move by Friday.\n\n- We need a decision on the"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-3.3-70b-versatile: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "We need a decision on the office move by Friday."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "We need a decision on the office move by Friday."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "The launch date stays the same unless something slips. The team will hire two engineers in January. Sales grew eight percent compared with last year."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": null
+}
