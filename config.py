@@ -2,11 +2,13 @@
 
 Copy .env.example to .env and change what you need. Nothing here is secret.
 """
+
 import os
 from dataclasses import dataclass, field
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv()  # lets plain `python src/app.py` pick up the .env file
 except ImportError:
     pass
@@ -43,7 +45,9 @@ class Settings:
 
     # uploads
     max_upload_mb: int = int(os.environ.get("MAX_UPLOAD_MB", "500"))
-    allowed_exts: set = field(default_factory=lambda: {"mp4", "mp3", "wav", "mov", "mkv", "webm", "m4a"})
+    allowed_exts: set = field(
+        default_factory=lambda: {"mp4", "mp3", "wav", "mov", "mkv", "webm", "m4a"}
+    )
 
 
 settings = Settings()

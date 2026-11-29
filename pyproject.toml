@@ -1,0 +1,26 @@
+# Tool config only (ruff + mypy). This repo is not a setuptools package:
+# the app runs as plain modules (config.py + src/), installed from
+# requirements.txt.
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+# Legacy v0.1.0 modules stay untyped; the new production-layer modules
+# (schemas, state_machine, llm_cost, telemetry, prod_config,
+# verification) are strict.
+[[tool.mypy.overrides]]
+module = [
+    "config",
+    "src.app",
+    "src.audio",
+    "src.chunking",
+    "src.jobs",
+    "src.pipeline",
+    "src.prompts",
+    "src.summarize",
+    "src.transcribe",
+]
+ignore_errors = true

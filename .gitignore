@@ -6,3 +6,5 @@ uploads/
 jobs/
 *.wav
 *.mp4
+videosum.db
+data/

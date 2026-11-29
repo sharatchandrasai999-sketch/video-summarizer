@@ -15,7 +15,7 @@ You need Python 3.10+ and ffmpeg.
 cd video-summarizer
 python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 cp .env.example .env
-./venv/bin/python -m pytest tests/ -q   # 24 tests, no GPU needed
+./venv/bin/python -m pytest tests/ -q   # 97 tests, no GPU needed
 ./venv/bin/python src/app.py            # opens on http://localhost:5000
 ```
 
@@ -48,6 +48,15 @@ curl http://localhost:5000/api/jobs/<job_id>
 
 # get the summary when done
 curl http://localhost:5000/api/jobs/<job_id>/result
+
+## Production layer (Phase 1)
+
+The core above is unchanged. A typed layer now sits around it: job
+statuses go through a state machine with an audit trail, every LLM
+call records its tokens and cost, and each finished job is verified
+(chunks recomputed, cost total recomputed, audit replayed) before it
+is marked done. A failed check fails the job with the reason. See
+`docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
 ```
 
 The result has `summary`, `key_points`, `chapters`, `transcript`,
@@ -90,7 +99,7 @@ src/chunking.py      words -> small chunks
 src/summarize.py     chunks -> summary (3 backends: mock, Groq, vLLM)
 src/prompts.py       the three prompt plans
 src/jobs.py          job tracking (one JSON file per job)
-tests/               24 tests, run with no GPU
+tests/               97 tests, run with no GPU
 Dockerfile           GPU-ready image
 aws/                 launch scripts + cost notes
 ```
