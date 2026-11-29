@@ -1,4 +1,5 @@
 """The no_proxy sanitizer: bracketed IPv6 must not crash httpx."""
+
 import importlib
 
 from src import transcribe

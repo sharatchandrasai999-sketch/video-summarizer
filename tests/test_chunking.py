@@ -1,11 +1,11 @@
 """Chunking: long transcripts split into bounded, overlapping chunks."""
+
 from src.chunking import chunk_segments
 
 
 def _segs(n, words_each=50):
     return [
-        {"start": float(i), "end": float(i + 1), "text": "word " * words_each}
-        for i in range(n)
+        {"start": float(i), "end": float(i + 1), "text": "word " * words_each} for i in range(n)
     ]
 
 
