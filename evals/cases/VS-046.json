@@ -1,0 +1,54 @@
+{
+  "archetype": "chunk_anomaly",
+  "case_id": "VS-046",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Each layer transforms its input a\n- Each layer transforms its input",
+    "{\"summary\": \"Each layer transforms its input a little at a time.\", \"key_points\": [\"Each layer transforms its input a\"], \"chapters\": [{\"title\": \"Outro\", \"start\": 9999.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "chapter 'Outro' starts at 9999.0s, outside the 0-20.0s transcript"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Each layer transforms its input a little at a time. Overfitting means the model memorised the training set."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Overfitting means the model memorised the training set."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "A small learning rate keeps the updates stable."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Training adjusts the weights to reduce the error. Today we look at how neural networks learn from data."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "chapter_out_of_range"
+}

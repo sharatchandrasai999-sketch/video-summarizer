@@ -1,0 +1,48 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "VS-033",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    }
+  ],
+  "llm_responses": [
+    "The launch date stays the same unless something slips.\n\n- The launch date stays the same"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-4-scout-17b-16e-instruct: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "The launch date stays the same unless something slips. Sales grew eight percent compared with last year. Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Let us start with the budget review for next quarter. Sales grew eight percent compared with last year. The launch date stays the same unless something slips."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Let us start with the budget review for next quarter. Sales grew eight percent compared with last year. We need a decision on the office move by Friday."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "The launch date stays the same unless something slips."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": null
+}

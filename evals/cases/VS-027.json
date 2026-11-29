@@ -1,0 +1,48 @@
+{
+  "archetype": "ungrounded",
+  "case_id": "VS-027",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "The 2024 election results changed everything. The merger talks collapsed in March."
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "no key points",
+    "summary contains claims not in the transcript (grounding ratio 0.00)"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Let the dough rest for thirty minutes. Chop the onions finely and set them aside. Stir the sauce and let it simmer for ten minutes."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Let the dough rest for thirty minutes."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Let the dough rest for thirty minutes."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Add the garlic and cook until golden. Preheat the oven to 180 degrees."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": "ungrounded_summary"
+}

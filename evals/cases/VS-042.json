@@ -1,0 +1,49 @@
+{
+  "archetype": "over_budget",
+  "case_id": "VS-042",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 20000,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 100000
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 20000,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 100000
+    }
+  ],
+  "llm_responses": [
+    "- The launch date stays the same\n- The launch date stays the",
+    "{\"summary\": \"The launch date stays the same unless something slips.\", \"key_points\": [\"The launch date stays the same\"], \"chapters\": [{\"title\": \"The launch date\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost $0.149600 exceeds the $0.05 per-job budget"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "The launch date stays the same unless something slips. We need a decision on the office move by Friday."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Sales grew eight percent compared with last year. The launch date stays the same unless something slips. Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "We need a decision on the office move by Friday."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

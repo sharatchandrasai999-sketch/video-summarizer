@@ -1,0 +1,43 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "VS-034",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    }
+  ],
+  "llm_responses": [
+    "Chop the onions finely and set them aside.\n\n- Chop the onions finely and set"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-4-scout-17b-16e-instruct: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Chop the onions finely and set them aside. Add the garlic and cook until golden. Season with salt and pepper to taste."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Season with salt and pepper to taste. Heat oil in a large pan over medium heat. Chop the onions finely and set them aside."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Season with salt and pepper to taste. Chop the onions finely and set them aside. Heat oil in a large pan over medium heat."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": null
+}

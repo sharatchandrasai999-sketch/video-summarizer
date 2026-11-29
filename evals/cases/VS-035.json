@@ -1,0 +1,50 @@
+{
+  "archetype": "stale_prices",
+  "case_id": "VS-035",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Overfitting means the model memorised the\n- Overfitting means the model memorised",
+    "{\"summary\": \"Overfitting means the model memorised the training set.\", \"key_points\": [\"Overfitting means the model memorised the\"], \"chapters\": [{\"title\": \"Overfitting means the\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost $0.50 exceeds the $0.05 per-job budget",
+    "verification failed: cost_total: call to openai/gpt-oss-120b records 0.50, recomputed 0.000000"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Overfitting means the model memorised the training set. Training adjusts the weights to reduce the error. A small learning rate keeps the updates stable."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Today we look at how neural networks learn from data. Overfitting means the model memorised the training set."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "We will test the model on fresh examples next. Overfitting means the model memorised the training set."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": "cost",
+  "twist": null
+}

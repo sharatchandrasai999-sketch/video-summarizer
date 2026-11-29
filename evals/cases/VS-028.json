@@ -1,0 +1,48 @@
+{
+  "archetype": "ungrounded",
+  "case_id": "VS-028",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "The 2024 election results changed everything. The merger talks collapsed in March."
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "no key points",
+    "summary contains claims not in the transcript (grounding ratio 0.00)"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Serve the dish hot with fresh bread. Add the garlic and cook until golden."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Preheat the oven to 180 degrees. Season with salt and pepper to taste."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Chop the onions finely and set them aside. Preheat the oven to 180 degrees. Add the garlic and cook until golden."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Season with salt and pepper to taste. Serve the dish hot with fresh bread. Preheat the oven to 180 degrees."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": "ungrounded_summary"
+}

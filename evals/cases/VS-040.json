@@ -1,0 +1,47 @@
+{
+  "archetype": "over_budget",
+  "case_id": "VS-040",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 20000,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 100000
+    }
+  ],
+  "llm_responses": [
+    "Serve the dish hot with fresh bread.\n\n- Serve the dish hot with fresh"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost $0.074800 exceeds the $0.05 per-job budget"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Serve the dish hot with fresh bread. Stir the sauce and let it simmer for ten minutes. Preheat the oven to 180 degrees."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Chop the onions finely and set them aside."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Heat oil in a large pan over medium heat. Stir the sauce and let it simmer for ten minutes. Preheat the oven to 180 degrees."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Heat oil in a large pan over medium heat. Add the garlic and cook until golden."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": null
+}

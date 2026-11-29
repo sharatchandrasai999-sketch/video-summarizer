@@ -1,0 +1,49 @@
+{
+  "archetype": "over_budget",
+  "case_id": "VS-041",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 20000,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 100000
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 20000,
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 100000
+    }
+  ],
+  "llm_responses": [
+    "- Season with salt and pepper to\n- Season with salt and pepper",
+    "{\"summary\": \"Season with salt and pepper to taste.\", \"key_points\": [\"Season with salt and pepper to\"], \"chapters\": [{\"title\": \"Season with salt\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost $0.149600 exceeds the $0.05 per-job budget"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Season with salt and pepper to taste. Serve the dish hot with fresh bread."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Season with salt and pepper to taste."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Add the garlic and cook until golden."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

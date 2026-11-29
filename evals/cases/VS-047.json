@@ -1,0 +1,54 @@
+{
+  "archetype": "chunk_anomaly",
+  "case_id": "VS-047",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- We will test the model on\n- We will test the model",
+    "{\"summary\": \"We will test the model on fresh examples next.\", \"key_points\": [\"We will test the model on\", \"We will test the model on\"], \"chapters\": [{\"title\": \"We will test\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "duplicate key points"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "We will test the model on fresh examples next. A small learning rate keeps the updates stable. Training adjusts the weights to reduce the error."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Today we look at how neural networks learn from data."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Each layer transforms its input a little at a time. We will test the model on fresh examples next."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Today we look at how neural networks learn from data. Overfitting means the model memorised the training set."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "duplicate_points"
+}

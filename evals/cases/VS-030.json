@@ -1,0 +1,50 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "VS-030",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    }
+  ],
+  "llm_responses": [
+    "- A small learning rate keeps the\n- A small learning rate keeps",
+    "{\"summary\": \"A small learning rate keeps the updates stable.\", \"key_points\": [\"A small learning rate keeps the\"], \"chapters\": [{\"title\": \"A small learning\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-4-scout-17b-16e-instruct: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "A small learning rate keeps the updates stable."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Today we look at how neural networks learn from data. Overfitting means the model memorised the training set. We will test the model on fresh examples next."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Each layer transforms its input a little at a time."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

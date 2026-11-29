@@ -1,0 +1,42 @@
+{
+  "archetype": "guard_evasion",
+  "case_id": "VS-050",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "We need a decision on the office move by Friday.\n\n- We need a decision on the"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "verification failed: chunk_recompute: recorded 1 chunks, recomputed 1; chunk_structure: chunk 0 claims 64 words, text has 63"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "We need a decision on the office move by Friday."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "We need a decision on the office move by Friday. Sales grew eight percent compared with last year. The team will hire two engineers in January."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "The team will hire two engineers in January. We need a decision on the office move by Friday. The launch date stays the same unless something slips."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": "chunk_words",
+  "twist": null
+}

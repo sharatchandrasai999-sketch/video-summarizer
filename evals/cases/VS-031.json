@@ -1,0 +1,55 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "VS-031",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 500,
+      "model": "llama-4-scout-17b-16e-instruct",
+      "prompt_tokens": 1000
+    }
+  ],
+  "llm_responses": [
+    "- Let the dough rest for thirty\n- Let the dough rest for",
+    "{\"summary\": \"Let the dough rest for thirty minutes.\", \"key_points\": [\"Let the dough rest for thirty\"], \"chapters\": [{\"title\": \"Let the dough\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "cost cannot be verified",
+    "verification failed: cost_total: cost cannot be verified for groq/llama-4-scout-17b-16e-instruct: add its price to src/llm_cost.py"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Let the dough rest for thirty minutes. Chop the onions finely and set them aside."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Preheat the oven to 180 degrees. Chop the onions finely and set them aside."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Preheat the oven to 180 degrees. Add the garlic and cook until golden."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Let the dough rest for thirty minutes. Heat oil in a large pan over medium heat."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}
