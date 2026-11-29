@@ -1,0 +1,49 @@
+{
+  "archetype": "ungrounded",
+  "case_id": "VS-024",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- The team will hire two engineers\n- The team will hire two",
+    "{\"summary\": \"The team will hire two engineers in January.\", \"key_points\": [\"The team will hire two engineers\", \"The CEO announced a merger in Q3\"], \"chapters\": [{\"title\": \"The team will\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "ungrounded key point: 'The CEO announced a merger in Q3'"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "The team will hire two engineers in January. We need a decision on the office move by Friday. The launch date stays the same unless something slips."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The team will hire two engineers in January. We need a decision on the office move by Friday. The launch date stays the same unless something slips."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Let us start with the budget review for next quarter. Sales grew eight percent compared with last year."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "ungrounded_point"
+}

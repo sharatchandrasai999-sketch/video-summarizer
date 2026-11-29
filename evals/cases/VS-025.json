@@ -1,0 +1,49 @@
+{
+  "archetype": "ungrounded",
+  "case_id": "VS-025",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Preheat the oven to 180 degrees\n- Preheat the oven to 180",
+    "{\"summary\": \"Preheat the oven to 180 degrees.\", \"key_points\": [\"Preheat the oven to 180 degrees\", \"The CEO announced a merger in Q3\"], \"chapters\": [{\"title\": \"Preheat the oven\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "ungrounded key point: 'The CEO announced a merger in Q3'"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Preheat the oven to 180 degrees. Stir the sauce and let it simmer for ten minutes."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Add the garlic and cook until golden. Stir the sauce and let it simmer for ten minutes. Chop the onions finely and set them aside."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Chop the onions finely and set them aside."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "ungrounded_point"
+}

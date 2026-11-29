@@ -1,0 +1,45 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-009",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "Each layer transforms its input a little at a time.\n\n- Each layer transforms its input a"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Each layer transforms its input a little at a time."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Overfitting means the model memorised the training set. Training adjusts the weights to reduce the error. Each layer transforms its input a little at a time."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "A small learning rate keeps the updates stable. Overfitting means the model memorised the training set. We will test the model on fresh examples next."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Training adjusts the weights to reduce the error."
+    }
+  ],
+  "strategy": "refine",
+  "tamper": null,
+  "twist": null
+}

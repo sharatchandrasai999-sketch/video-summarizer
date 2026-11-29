@@ -1,0 +1,47 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-003",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Sales grew eight percent compared with\n- Sales grew eight percent compared",
+    "{\"summary\": \"Sales grew eight percent compared with last year.\", \"key_points\": [\"Sales grew eight percent compared with\"], \"chapters\": [{\"title\": \"Sales grew eight\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Sales grew eight percent compared with last year. We need a decision on the office move by Friday. Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The launch date stays the same unless something slips. The team will hire two engineers in January."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Sales grew eight percent compared with last year."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

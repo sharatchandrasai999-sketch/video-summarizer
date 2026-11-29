@@ -1,0 +1,52 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-004",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- The team will hire two engineers\n- The team will hire two",
+    "{\"summary\": \"The team will hire two engineers in January.\", \"key_points\": [\"The team will hire two engineers\"], \"chapters\": [{\"title\": \"The team will\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "The team will hire two engineers in January. Sales grew eight percent compared with last year."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The team will hire two engineers in January."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Let us start with the budget review for next quarter. The team will hire two engineers in January."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": null
+}

@@ -1,0 +1,39 @@
+{
+  "archetype": "malformed",
+  "case_id": "VS-015",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "reject",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- A short segment\n- A short segment",
+    "{\"summary\": \"A short segment.\", \"key_points\": [\"A short segment\"], \"chapters\": [{\"title\": \"A short segment\", \"start\": 10.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "1 validation error for JobResult\nsegments.0\n  Value error, segment end must not precede start [type=value_error, input_value={'start': 10.0, 'end': 5....xt': 'A short segment.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 10.0,
+      "text": "A short segment."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "end_before_start"
+}

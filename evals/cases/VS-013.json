@@ -1,0 +1,37 @@
+{
+  "archetype": "empty_transcript",
+  "case_id": "VS-013",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "reject",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    ".\n\n- "
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "empty transcript: no speech in the audio"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": ""
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": ""
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": "empty_text"
+}

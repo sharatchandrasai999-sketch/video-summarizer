@@ -1,0 +1,45 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-008",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "Overfitting means the model memorised the training set.\n\n- Overfitting means the model memorised the"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Overfitting means the model memorised the training set. We will test the model on fresh examples next."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Overfitting means the model memorised the training set."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Today we look at how neural networks learn from data. Each layer transforms its input a little at a time."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Training adjusts the weights to reduce the error."
+    }
+  ],
+  "strategy": "refine",
+  "tamper": null,
+  "twist": null
+}

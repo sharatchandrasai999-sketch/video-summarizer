@@ -1,0 +1,32 @@
+{
+  "archetype": "malformed",
+  "case_id": "VS-018",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "reject",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "A short segment.\n\n- A short segment"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "2 validation errors for JobResult\nsegments.0.start\n  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='soon', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/float_parsing\nchunks.0.start\n  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='soon', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/float_parsing"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": "soon",
+      "text": "A short segment."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": "bad_start_type"
+}

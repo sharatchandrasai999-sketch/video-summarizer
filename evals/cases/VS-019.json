@@ -1,0 +1,65 @@
+{
+  "archetype": "malformed",
+  "case_id": "VS-019",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- We need a decision on the\n- We need a decision on",
+    "- We need a decision on the\n- We need a decision on",
+    "- We need a decision on the\n- We need a decision on",
+    "{\"summary\": \"We need a decision on the office move by Friday. We need a decision on the office move by Friday.\", \"key_points\": [\"We need a decision on the\", \"We need a decision on the\"], \"chapters\": [{\"title\": \"We need a\", \"start\": 0.0}, {\"title\": \"We need a\", \"start\": 0.0}, {\"title\": \"We need a\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 25,
+  "reasons": [
+    "duplicate key points",
+    "chunk 1 has 39 words, over the 25 limit",
+    "verification failed: segment_order: segment 2 starts at 5.0s, before segment 1 at 10.0s"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "We need a decision on the office move by Friday. Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "We need a decision on the office move by Friday. The launch date stays the same unless something slips."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The launch date stays the same unless something slips. We need a decision on the office move by Friday."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "non_monotonic"
+}

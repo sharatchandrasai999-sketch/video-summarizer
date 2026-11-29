@@ -1,0 +1,44 @@
+{
+  "archetype": "empty_summary",
+  "case_id": "VS-021",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    ""
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "empty summary",
+    "no key points",
+    "verification failed: summary_structure: summary is empty"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Let us start with the budget review for next quarter. The team will hire two engineers in January. We need a decision on the office move by Friday."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The launch date stays the same unless something slips. Sales grew eight percent compared with last year. Let us start with the budget review for next quarter."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Sales grew eight percent compared with last year. Let us start with the budget review for next quarter."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": "empty_summary"
+}

@@ -1,0 +1,49 @@
+{
+  "archetype": "empty_summary",
+  "case_id": "VS-023",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Each layer transforms its input a\n- Each layer transforms its input",
+    "{\"summary\": \"Each layer transforms its input a little at a time.\", \"key_points\": [], \"chapters\": [{\"title\": \"Each layer transforms\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "no key points"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Each layer transforms its input a little at a time. Overfitting means the model memorised the training set. A small learning rate keeps the updates stable."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Each layer transforms its input a little at a time. Training adjusts the weights to reduce the error. A small learning rate keeps the updates stable."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "We will test the model on fresh examples next."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "empty_points"
+}

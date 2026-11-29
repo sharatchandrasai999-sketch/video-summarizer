@@ -1,0 +1,40 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-010",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "Stir the sauce and let it simmer for ten minutes.\n\n- Stir the sauce and let it"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Stir the sauce and let it simmer for ten minutes. Season with salt and pepper to taste. Let the dough rest for thirty minutes."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Serve the dish hot with fresh bread. Heat oil in a large pan over medium heat."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Heat oil in a large pan over medium heat."
+    }
+  ],
+  "strategy": "refine",
+  "tamper": null,
+  "twist": null
+}

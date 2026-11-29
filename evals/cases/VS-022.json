@@ -1,0 +1,54 @@
+{
+  "archetype": "empty_summary",
+  "case_id": "VS-022",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "review",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    },
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "- Let us start with the budget\n- Let us start with the",
+    "{\"summary\": \"Let us start with the budget review for next quarter.\", \"key_points\": [], \"chapters\": [{\"title\": \"Let us start\", \"start\": 0.0}]}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "no key points"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Let us start with the budget review for next quarter. The launch date stays the same unless something slips."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "The team will hire two engineers in January. Sales grew eight percent compared with last year."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "Sales grew eight percent compared with last year."
+    },
+    {
+      "end": 20.0,
+      "start": 15.0,
+      "text": "Let us start with the budget review for next quarter. The launch date stays the same unless something slips. The team will hire two engineers in January."
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "empty_points"
+}

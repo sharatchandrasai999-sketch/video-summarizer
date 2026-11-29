@@ -1,0 +1,31 @@
+{
+  "archetype": "malformed",
+  "case_id": "VS-017",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "reject",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "{\"summary\": \"\", \"key_points\": [], \"chapters\": []}"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [
+    "'text'"
+  ],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0
+    }
+  ],
+  "strategy": "map_reduce",
+  "tamper": null,
+  "twist": "missing_text"
+}

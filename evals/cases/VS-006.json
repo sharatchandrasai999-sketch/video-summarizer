@@ -1,0 +1,40 @@
+{
+  "archetype": "clean",
+  "case_id": "VS-006",
+  "chunk_overlap_words": 100,
+  "expected_verdict": "auto_approve",
+  "filename": "clip.mp4",
+  "llm_calls_meta": [
+    {
+      "backend": "groq",
+      "completion_tokens": 300,
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1200
+    }
+  ],
+  "llm_responses": [
+    "Today we look at how neural networks learn from data.\n\n- Today we look at how neural"
+  ],
+  "max_chunk_words": 1200,
+  "reasons": [],
+  "segments": [
+    {
+      "end": 5.0,
+      "start": 0.0,
+      "text": "Today we look at how neural networks learn from data. Overfitting means the model memorised the training set. Each layer transforms its input a little at a time."
+    },
+    {
+      "end": 10.0,
+      "start": 5.0,
+      "text": "Today we look at how neural networks learn from data. Each layer transforms its input a little at a time."
+    },
+    {
+      "end": 15.0,
+      "start": 10.0,
+      "text": "A small learning rate keeps the updates stable."
+    }
+  ],
+  "strategy": "stuff",
+  "tamper": null,
+  "twist": null
+}
