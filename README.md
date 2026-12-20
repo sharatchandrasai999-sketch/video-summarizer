@@ -1,5 +1,7 @@
 # Video Summarizer
 
+[![CI](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/video-summarizer)
+
 Upload a video. Get back a written summary and key points.
 
 It works in four steps. First it pulls the audio out of the video.
