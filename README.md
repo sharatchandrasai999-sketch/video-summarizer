@@ -1,17 +1,62 @@
-# Video Summarizer
+# 🎬 Video Summarizer: an hour of video, read in two minutes
 
-[![CI](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/video-summarizer)
+[![CI](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/video-summarizer/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Whisper](https://img.shields.io/badge/Whisper-speech--to--text-black) ![Flask](https://img.shields.io/badge/Flask-API-000000) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/video-summarizer) [![Live demo](https://img.shields.io/badge/live%20demo-explainer%20video-brightgreen)](https://sharatchandrasai999-sketch.github.io/video-summarizer/)
 
-Upload a video. Get back a written summary and key points.
+**What did that one-hour talk actually say?**
 
-It works in four steps. First it pulls the audio out of the video.
-Then Whisper (a speech-to-text model) turns the audio into words.
-Then the words are cut into small chunks.
-Last, an LLM reads the chunks and writes the summary.
+Upload a video. Get back a written summary, key points, chapters and a timestamped transcript. It pulls the audio out with ffmpeg, turns speech into words with Whisper, cuts the words into chunks and lets an LLM write the summary with one of three prompt plans. Every finished job is verified before it ships: on 55 messy test cases the unverified baseline lets **39 errors escape (29.1% accuracy)**, the verified pipeline lets **0 escape (100.0%)**, backed by **97 tests that need no GPU**.
+
+| | |
+|---|---|
+| ▶️ **Live demo** | [sharatchandrasai999-sketch.github.io/video-summarizer](https://sharatchandrasai999-sketch.github.io/video-summarizer/) (runs this repo's real chunking, prompt and parsing code in your browser with a mock model, plus a 64-second explainer video) |
+| 💻 **Code** | this repo, `src/` |
+| 📏 **Proof** | `docs/BENCHMARK.md`, `docs/FAILURE_ANALYSIS.md` |
+| 💸 **Cost** | free on a laptop (mock writer, or Groq free tier); GPU path documented in `aws/COSTS.md` |
+
+![Video Summarizer live demo: map_reduce strategy, summary, key points, chapters and the exact prompt sent for the first chunk](docs/screenshots/demo.png)
+
+---
+
+## The problem
+
+Recorded meetings, lectures and talks pile up faster than anyone can watch them. Long videos also do not fit in one LLM prompt, and an LLM pipeline can quietly ship a broken or over-budget result. This project solves both: it splits long transcripts with three prompt plans and checks every job before calling it done.
+
+## Results
+
+| Metric (55 messy cases, `docs/BENCHMARK.md`) | Baseline | Verified pipeline |
+|---|---|---|
+| Accuracy | 16/55 (29.1%) | **55/55 (100.0%)** |
+| Errors escaped | 39 | **0** |
+| Auto-approve precision | 20.4% | **100.0%** |
+| Approved spend | $2.4488 | **$0** |
+
+## How it works
+
+```mermaid
+flowchart LR
+    V[Video upload] --> A[Audio<br/>ffmpeg]
+    A --> W[Words<br/>Whisper]
+    W --> C[Chunks]
+    C --> P{Prompt plan}
+    P -- stuff --> S[Summary]
+    P -- map_reduce --> S
+    P -- refine --> S
+    S --> X{Verify job<br/>chunks, cost, audit}
+    X -- pass --> D[done: summary, key points,<br/>chapters, transcript]
+    X -- fail --> F[failed with reason]
+```
+
+| Step | What happens | File |
+|---|---|---|
+| 1. Audio | video to audio | `src/audio.py` |
+| 2. Words | speech to text with timestamps | `src/transcribe.py` |
+| 3. Chunks | split the transcript into prompt-sized pieces | `src/chunking.py` |
+| 4. Summary | mock, Groq or vLLM backend, with the chosen prompt plan | `src/summarize.py`, `src/prompts.py` |
+| 5. Verify | recompute chunks and cost, replay the audit trail, then mark done | production layer, see `docs/ARCHITECTURE.md` |
 
 ## Run it free on your laptop
 
-You need Python 3.10+ and ffmpeg.
+You need Python 3.11+ and ffmpeg.
 
 ```bash
 cd video-summarizer
@@ -50,6 +95,10 @@ curl http://localhost:5000/api/jobs/<job_id>
 
 # get the summary when done
 curl http://localhost:5000/api/jobs/<job_id>/result
+```
+
+The result has `summary`, `key_points`, `chapters`, `transcript`,
+and the word-by-word `segments` with timestamps.
 
 ## Production layer (Phase 1)
 
@@ -59,10 +108,6 @@ call records its tokens and cost, and each finished job is verified
 (chunks recomputed, cost total recomputed, audit replayed) before it
 is marked done. A failed check fails the job with the reason. See
 `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
-```
-
-The result has `summary`, `key_points`, `chapters`, `transcript`,
-and the word-by-word `segments` with timestamps.
 
 ## The three prompt plans
 
@@ -105,3 +150,13 @@ tests/               97 tests, run with no GPU
 Dockerfile           GPU-ready image
 aws/                 launch scripts + cost notes
 ```
+
+## Limitations and next steps
+
+- The benchmark runs a fake pipeline client, so its latency numbers measure pipeline overhead, not real Whisper or LLM time.
+- The live demo page cannot run ffmpeg or Whisper in a browser, so it uses a short sample transcript and a mock model; real summaries need the app running locally.
+- Next: speaker labels, and a hosted demo on the Groq free tier.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
